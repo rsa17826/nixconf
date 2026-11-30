@@ -4155,14 +4155,15 @@
     "command": "workbench.action.unpinEditor",
     "when": "activeEditorIsPinned"
   },
-  { "key": "ctrl+numpad_add", "command": "workbench.action.zoomIn" },
-  { "key": "ctrl+shift+=", "command": "workbench.action.zoomIn" },
+  {
+    "key": "ctrl+shift+=",
+    "command": "workbench.action.zoomIn"
+  },
   { "key": "ctrl+=", "command": "workbench.action.zoomIn" },
   {
-    "key": "ctrl+numpad_subtract",
+    "key": "ctrl+shift+-",
     "command": "workbench.action.zoomOut"
   },
-  { "key": "ctrl+shift+-", "command": "workbench.action.zoomOut" },
   { "key": "ctrl+-", "command": "workbench.action.zoomOut" },
   { "key": "ctrl+numpad0", "command": "workbench.action.zoomReset" },
   {
@@ -5503,5 +5504,23 @@
     "key": "shift+enter",
     "command": "-python.execInREPL",
     "when": "config.python.REPL.sendToNativeREPL && editorTextFocus && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && editorLangId == 'python'"
+  },
+  {
+    "key": "ctrl+numpad_add",
+    "command": "-workbench.action.zoomIn"
+  },
+  {
+    "key": "ctrl+numpad_add",
+    "command": "-workbench.action.browser.zoomIn",
+    "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
+  },
+  {
+    "key": "ctrl+numpad_subtract",
+    "command": "-workbench.action.browser.zoomOut",
+    "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
+  },
+  {
+    "key": "ctrl+numpad_subtract",
+    "command": "-workbench.action.zoomOut"
   }
 ]
