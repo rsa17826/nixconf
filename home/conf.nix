@@ -251,6 +251,7 @@ in
           "cuda_cccl"
           "cuda_cudart"
           "cuda_nvcc"
+          "cuda_nvml_dev"
           "libcublas"
           "nvidia-x11"
           "nvidia-settings"

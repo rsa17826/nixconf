@@ -5355,6 +5355,7 @@
   "pusjh": "push",
   "pyhton": "python",
   "manafest": "manifest",
+  "settigns": "settings",
   "iong": {
     "forceCaseMatch": true,
     "noEndActionRequired": true,
