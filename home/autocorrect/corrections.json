@@ -5356,6 +5356,7 @@
   "pyhton": "python",
   "manafest": "manifest",
   "settigns": "settings",
+  "gmae": "game",
   "iong": {
     "forceCaseMatch": true,
     "noEndActionRequired": true,
