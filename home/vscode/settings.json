@@ -131,7 +131,7 @@
       "rssaromeo.auto-regex",
       "rssaromeo.format-all-files-patient",
     ],
-    "diffEditor.ignoreTrimWhitespace": true,
+    "diffEditor.ignoreTrimWhitespace": false,
   },
   "python.formatting.provider": "black",
   "[javascript]": {
