@@ -235,9 +235,9 @@
     audio-manager = {
       url = "github:rsa17826/audio-manager";
       inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
+        # nixpkgs = {
+        #   follows = "nixpkgs";
+        # };
         flake-utils = {
           follows = "flake-utils";
         };

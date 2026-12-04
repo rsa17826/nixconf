@@ -22,6 +22,9 @@
   "typos.path": "/etc/profiles/per-user/nyix/bin/typos-lsp",
   "files.exclude": {
     // "addons": true,
+    "lib": true,
+    "inventory": true,
+    "OLD": true,
     "addons/auto_expand_inspector": true,
     "addons/copy_files_on_export": true,
     "addons/fancy_folder_icons": true,
@@ -907,7 +910,7 @@
   // "files.simpleDialog.enable": true,
   "Lua.misc.executablePath": "/etc/profiles/per-user/nyix/bin/lua-language-server",
   "qt-core.showWelcomePageOnActivation": false,
-  "python.languageServer": "Default",
+  "python.languageServer": "None",
   // "workbench.editor.tabSizing": "shrink",
   "workbench.editor.useModal": "off",
   "workbench.editor.alwaysShowEditorActions": true,

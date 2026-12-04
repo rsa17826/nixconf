@@ -22,7 +22,8 @@
 #         under DEST by name, picking the closest-content match when a
 #         name has multiple candidates. Matched entries are extracted
 #         into their matched location (overwriting); entries with no
-#         match anywhere are extracted flat into DEST. If at least one
+#         match anywhere are extracted into DEST keeping their relative
+#         path from the zip (minus any wrapping dir). If at least one
 #         entry matched, the zip is consumed (deleted) after extraction.
 #      4. if nothing at all matches (no name match on the zip itself and
 #         no entry inside it matches anything), just drop the zip into
@@ -181,8 +182,9 @@ process_plain_file() {
 # Extract entries from a zip (optionally stripping a leading "$strip_prefix"
 # path component), matching each entry's basename against existing files
 # under DEST the same way process_plain_file does. Matched entries land in
-# their matched directory; unmatched entries land flat in DEST. If nothing
-# matched at all, the zip is left untouched in DEST instead.
+# their matched directory; unmatched entries land in DEST at their relative
+# path from the zip (minus any stripped wrapping dir). If nothing matched at
+# all, the zip is left untouched in DEST instead.
 try_flat_extract() {
   local file="$1" strip_prefix="$2" tool="$3"
   local entries rel_entries=() tmp_files=() target_dirs=()
@@ -205,7 +207,7 @@ try_flat_extract() {
 
     tdir=$(find_best_target_dir "$tmpfile" "$bname")
 
-    rel_entries+=("$e")
+    rel_entries+=("$rel")
     tmp_files+=("$tmpfile")
     target_dirs+=("$tdir")
     [[ -n "$tdir" ]] && any_match=1
@@ -219,12 +221,16 @@ try_flat_extract() {
   fi
 
   for ((i = 0; i < ${#rel_entries[@]}; i++)); do
-    bname="$(basename "${rel_entries[$i]}")"
+    rel="${rel_entries[$i]}"
+    bname="$(basename "$rel")"
     tdir="${target_dirs[$i]}"
     if [[ -n "$tdir" ]]; then
       mv -f "${tmp_files[$i]}" "$tdir/$bname"
     else
-      mv -f "${tmp_files[$i]}" "$DEST/$bname"
+      # unmatched: keep the path relative to the zip (minus any stripped
+      # wrapping dir) instead of flattening into DEST
+      mkdir -p "$DEST/$(dirname "$rel")"
+      mv -f "${tmp_files[$i]}" "$DEST/$rel"
     fi
   done
   rm -f "$file"
