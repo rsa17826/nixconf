@@ -5368,6 +5368,14 @@
     "noEndActionRequired": true,
     "replace": "pre"
   },
+  ",./": {
+    "noEndActionRequired": true,
+    "replace": "./"
+  },
+  ".,/": {
+    "noEndActionRequired": true,
+    "replace": "./"
+  },
   "fiul": {
     "forceCaseMatch": true,
     "noEndActionRequired": true,
