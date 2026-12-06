@@ -22,6 +22,7 @@
   "typos.path": "/etc/profiles/per-user/nyix/bin/typos-lsp",
   "files.exclude": {
     // "addons": true,
+    "public/icons": true,
     "lib": true,
     "inventory": true,
     "OLD": true,
