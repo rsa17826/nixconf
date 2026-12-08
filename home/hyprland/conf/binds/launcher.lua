@@ -11,13 +11,15 @@ hl.define_submap("launcher", function()
 		end
 	end
 
-	m.bind("v", launch("codium"))
+	-- m.bind("v", launch("codium"))
 	m.bind("b", launch("helium"))
 	m.bind("p", launch("kitty pwashare start"))
 	m.bind("g", launch("godot-newest"))
 	m.bind("s", launch("winspy"))
 	m.bind("a", launch("audioMover ~/audio ~/audio/output ~/syncthing/media/audio"))
 	m.bind("e", launch("thunar"))
+	m.bind("c", launch("codium"))
+	m.bind("v", launch("nix run ~/projects/void-editor/"))
 	m.bind(
 		"r",
 		launch(
