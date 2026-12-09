@@ -132,5 +132,5 @@ with open(sys.argv[1], "r") as url:
 sed -i "s#--theme-transparency: rgba(0, 0, 0, 0.8);#--theme-transparency: rgba(0, 0, 0, $A);#g" "$OUT_FILE"
 echo -e "\n}" >>"$OUT_FILE"
 echo "==> Done. Output copied"
-cat "$OUT_FILE" | wl-copy
+wl-copy < "$OUT_FILE"
 rm "$OUT_FILE"

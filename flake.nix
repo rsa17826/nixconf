@@ -39,6 +39,14 @@
         };
       };
     };
+    shell-lsp = {
+      url = "github:stubbedev/shell-lsp";
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs = {

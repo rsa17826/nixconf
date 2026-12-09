@@ -3,18 +3,23 @@ set -e
 
 # --- Argument Parsing ---
 SKIP_HOOKS=false
+FORCE=false
 POSITIONAL_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-  --no-hooks)
-    SKIP_HOOKS=true
-    shift
-    ;;
-  *)
-    POSITIONAL_ARGS+=("$1")
-    shift
-    ;;
+    --no-hooks)
+      SKIP_HOOKS=true
+      shift
+      ;;
+    --force)
+      FORCE=true
+      shift
+      ;;
+    *)
+      POSITIONAL_ARGS+=("$1")
+      shift
+      ;;
   esac
 done
 
@@ -168,6 +173,54 @@ if [ "$SKIP_HOOKS" != true ]; then
 fi
 
 git add -A
+# Ask before committing if staged files exceed either threshold.
+MAX_BLOB_BYTES=$((5 * 1024 * 1024)) # MiB per file
+MAX_FILE_COUNT=100                  # staged added/modified/renamed files
+if [ "$FORCE" != true ]; then
+python3 - "$MAX_BLOB_BYTES" "$MAX_FILE_COUNT" <<'PY'
+import subprocess
+import os
+import sys
+
+max_blob_bytes = int(sys.argv[1])
+max_file_count = int(sys.argv[2])
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+# NUL-delimited paths keep filenames containing spaces or newlines safe.
+paths = git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR")
+paths = [p for p in paths.split(b"\0") if p]
+
+large_files = []
+for path in paths:
+    # Read the blob staged in the index, not the working-tree version.
+    entries = git("ls-files", "-s", "-z", "--", os.fsdecode(path))
+    for entry in entries.split(b"\0"):
+        if not entry:
+            continue
+        metadata, _ = entry.split(b"\t", 1)
+        mode, oid, stage = metadata.split()
+        if stage != b"0" or mode == b"160000":  # skip conflicts and submodules
+            continue
+        size = int(git("cat-file", "-s", oid.decode()).strip())
+        if size > max_blob_bytes:
+            large_files.append((os.fsdecode(path), size))
+
+too_many = len(paths) > max_file_count
+if large_files or too_many:
+    print(f"Large-object check: {len(paths)} staged file(s).")
+    for path, size in large_files:
+        print(f"  Large file: {path} ({size / (1024 * 1024):.1f} MiB)")
+    if too_many:
+        print(f"  Staged file count exceeds the limit of {max_file_count}.")
+
+    answer = input("Continue with commit? [y/N] ").strip().lower()
+    if answer not in ("y", "yes"):
+        print("Commit cancelled. Staged changes were left intact.")
+        sys.exit(1)
+PY
+fi
 if ! git diff --cached --quiet; then
   git commit -m "$MESSAGE"
 else
