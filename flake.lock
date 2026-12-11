@@ -1403,6 +1403,7 @@
         "shell-lsp": "shell-lsp",
         "sops-nix": "sops-nix",
         "termbar": "termbar",
+        "void-editor": "void-editor",
         "vscodium": "vscodium",
         "vsctextgen": "vsctextgen",
         "wayland-keepass-autotype": "wayland-keepass-autotype"
@@ -1515,6 +1516,26 @@
       "original": {
         "owner": "rsa17826",
         "repo": "termbar",
+        "type": "github"
+      }
+    },
+    "void-editor": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796954904,
+        "narHash": "sha256-nY1EteLEqyqeEKIbyViBJk1G6sn9ei2GHn6ykGQtOXo=",
+        "owner": "rsa17826",
+        "repo": "void-editor",
+        "rev": "6936ba14db31777bdb4753c810373210a55de2e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rsa17826",
+        "repo": "void-editor",
         "type": "github"
       }
     },

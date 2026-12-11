@@ -180,7 +180,7 @@ e() {
   local path
 
   for path in "$@"; do
-    paths+=("${|parsepath "$path"}")
+    paths+=("${| parsepath "$path" }")
   done
 
   void-editor "${paths[@]}"
@@ -191,7 +191,7 @@ eee() {
   local path
 
   for path in "$@"; do
-    paths+=("${|parsepath "$path"}")
+    paths+=("${| parsepath "$path" }")
   done
 
   codium "${paths[@]}"
