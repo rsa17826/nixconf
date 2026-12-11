@@ -229,6 +229,14 @@
         };
       };
     };
+    void-editor = {
+      url = "github:rsa17826/void-editor";
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
     wayland-keepass-autotype = {
       url = "github:rsa17826/wayland-keepass-autotype";
       inputs = {

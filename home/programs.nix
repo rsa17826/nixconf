@@ -120,6 +120,7 @@ in
           (pkgFromInp "gowoify" "default")
           (pkgFromInp "ap-slot-tracker" "default")
           (pkgFromInp "shell-lsp" "default")
+          (pkgFromInp "void-editor" "default")
           # (pkgs.callPackage ./freenet-core/freenet-core.nix { })
           # (pkgFromInp "file-sorter" "default")
           browserSelectorPkg

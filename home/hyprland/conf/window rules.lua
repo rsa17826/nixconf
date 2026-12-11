@@ -386,3 +386,10 @@ hl.window_rule({
 	},
 	no_blur = true,
 })
+hl.window_rule({
+	match = {
+		title = "^Inventory Selector$",
+	},
+	no_blur = true,
+    workspace="1 silent",
+})

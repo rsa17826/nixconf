@@ -158,24 +158,41 @@ if [[ -n "$PS1" ]] && tty | grep -qv tty; then
   fi
 fi
 
-e() {
+parsepath() {
   local input_path="$1"
+  local project_name="${PWD:t}"
 
-  # Extract the project folder name from the current working directory
-  local project_name
-  project_name="$(basename "$(pwd)")"
+  case "$input_path" in
+  user://*)
+    REPLY="$HOME/.local/share/godot/app_userdata/$project_name/${input_path#user://}"
+    ;;
+  res://*)
+    REPLY="./${input_path#res://}"
+    ;;
+  *)
+    REPLY="$input_path"
+    ;;
+  esac
+}
 
-  # If the path starts with user://, replace it with the real Godot path
-  if [[ "$input_path" == user://* ]]; then
-    # Strip 'user://' off the front
-    local relative_path="${input_path#user://}"
-    # Map to the local share directory
-    input_path="$HOME/.local/share/godot/app_userdata/$project_name/$relative_path"
-  fi
-  if [[ "$input_path" == res://* ]]; then
-    # Strip 'user://' off the front
-    local relative_path="./${input_path#res://}"
-  fi
+e() {
+  local -a paths
+  local path
 
-  codium "$input_path"
+  for path in "$@"; do
+    paths+=("${|parsepath "$path"}")
+  done
+
+  void-editor "${paths[@]}"
+}
+
+eee() {
+  local -a paths
+  local path
+
+  for path in "$@"; do
+    paths+=("${|parsepath "$path"}")
+  done
+
+  codium "${paths[@]}"
 }
