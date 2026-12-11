@@ -176,10 +176,10 @@ parsepath() {
 
 e() {
   local -a paths
-  local path
+  local arg
 
-  for path in "$@"; do
-    paths+=("$(parsepath "$path")")
+  for arg in "$@"; do
+    paths+=("$(parsepath "$arg")")
   done
 
   void-editor "${paths[@]}"
@@ -187,10 +187,10 @@ e() {
 
 eee() {
   local -a paths
-  local path
+  local arg
 
-  for path in "$@"; do
-    paths+=("$(parsepath "$path")")
+  for arg in "$@"; do
+    paths+=("$(parsepath "$arg")")
   done
 
   codium "${paths[@]}"
