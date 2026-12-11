@@ -19,7 +19,7 @@ hl.define_submap("launcher", function()
 	m.bind("a", launch("audioMover ~/audio ~/audio/output ~/syncthing/media/audio"))
 	m.bind("e", launch("thunar"))
 	m.bind("c", launch("codium"))
-	m.bind("v", launch("nix run ~/projects/void-editor/"))
+	m.bind("v", launch("void-editor"))
 	m.bind(
 		"r",
 		launch(
