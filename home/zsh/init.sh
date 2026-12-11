@@ -160,19 +160,18 @@ fi
 
 parsepath() {
   local input_path="$1"
-  local project_name="${PWD:t}"
+  local project_name="${PWD:t}" # zsh: basename of the current directory
 
   case "$input_path" in
   user://*)
-    REPLY="$HOME/.local/share/godot/app_userdata/$project_name/${input_path#user://}"
+    input_path="$HOME/.local/share/godot/app_userdata/$project_name/${input_path#user://}"
     ;;
   res://*)
-    REPLY="./${input_path#res://}"
-    ;;
-  *)
-    REPLY="$input_path"
+    input_path="./${input_path#res://}"
     ;;
   esac
+
+  print -r -- "$input_path"
 }
 
 e() {
@@ -180,7 +179,7 @@ e() {
   local path
 
   for path in "$@"; do
-    paths+=("${| parsepath "$path" }")
+    paths+=("$(parsepath "$path")")
   done
 
   void-editor "${paths[@]}"
@@ -191,7 +190,7 @@ eee() {
   local path
 
   for path in "$@"; do
-    paths+=("${| parsepath "$path" }")
+    paths+=("$(parsepath "$path")")
   done
 
   codium "${paths[@]}"
