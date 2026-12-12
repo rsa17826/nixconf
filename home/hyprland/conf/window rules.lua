@@ -391,5 +391,5 @@ hl.window_rule({
 		title = "^Inventory Selector$",
 	},
 	no_blur = true,
-    workspace="1 silent",
+    workspace="3 silent",
 })
