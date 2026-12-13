@@ -1526,11 +1526,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797129457,
-        "narHash": "sha256-vNxYuQSPUJSOYSjbI/zBnQlsx9WXsoj9Rp6rjI4JsAQ=",
+        "lastModified": 1797165385,
+        "narHash": "sha256-gV3sfg8dYO623Y+nUdMFGpixYaSPdhOitkvXjgLQ6kc=",
         "owner": "rsa17826",
         "repo": "void-editor",
-        "rev": "649e567a2db225342e662c85f4c611293e94ca3a",
+        "rev": "82053380bf956c78fbedbee44be9259f813b7da2",
         "type": "github"
       },
       "original": {
