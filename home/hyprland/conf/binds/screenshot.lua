@@ -1,7 +1,8 @@
 -- screenshot.lua
-m.bind("print", hl.dsp.exec_cmd("hyprshot -m window"))
+m.bind("!print", hl.dsp.exec_cmd("hyprshot -m window"))
 
 m.bind("+Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggleRec.sh"))
+m.bind("Print", hl.dsp.exec_cmd("hyprshot -m output -m test_bottom --clipboard-only"))
 m.bind("^+Print", hl.dsp.exec_cmd("screenshot | tesseract - - stdout | wl-copy"))
 m.bind("^+F9", hl.dsp.exec_cmd("flashbackSaveAndOpen"))
 m.bind("^F9", hl.dsp.exec_cmd("flashbackSaveDontOpen"))
