@@ -21,7 +21,7 @@ fi
 
 rebuild_stack() {
   local active_shaders
-  active_shaders=$(cat "$STATE_FILE" 2>/dev/null)
+  active_shaders=$(order_shaders)
 
   # Reset to default if no shaders are active
   if [ -z "$(echo "$active_shaders" | tr -d '[:space:]')" ]; then
@@ -86,7 +86,23 @@ rebuild_stack() {
 
   hyprctl eval "hl.config({ decoration = { screen_shader = '$TEMP_SHADER' } })"
 }
+# in rebuild_stack, replace both `done <<<"$active_shaders"` input sources
+# with a sorted list: resampling layers first, color layers after
 
+order_shaders() {
+  local entry shader_file
+  local -a src=() fx=()
+  while read -r entry; do
+    [ -z "$entry" ] && continue
+    if [ -f "$entry" ]; then shader_file="$entry"; else shader_file="$SHADER_DIR/$entry.glsl"; fi
+    if grep -q 'texture2D(tex, [^v]' "$shader_file"; then
+      src+=("$entry")
+    else
+      fx+=("$entry")
+    fi
+  done <"$STATE_FILE"
+  printf '%s\n' "${src[@]}" "${fx[@]}"
+}
 enable_shader() {
   local entry=$1
   [ -z "$entry" ] && return
@@ -109,50 +125,50 @@ disable_shader() {
 }
 
 case $1 in
-enable)
-  if [[ -z "$TARGET" ]]; then
-    # Removed 'local' keyword here to fix SC2168
-    active_shaders=$(cat "$STATE_FILE" 2>/dev/null)
-    if [ -z "$(echo "$active_shaders" | tr -d '[:space:]')" ]; then
-      hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
-    else
-      hyprctl eval "hl.config({ decoration = { screen_shader = '$TEMP_SHADER' } })"
+  enable)
+    if [[ -z "$TARGET" ]]; then
+      # Removed 'local' keyword here to fix SC2168
+      active_shaders=$(order_shaders)
+      if [ -z "$(echo "$active_shaders" | tr -d '[:space:]')" ]; then
+        hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
+      else
+        hyprctl eval "hl.config({ decoration = { screen_shader = '$TEMP_SHADER' } })"
+      fi
+      exit 0
     fi
-    exit 0
-  fi
-  enable_shader "$TARGET"
-  ;;
-disable)
-  if [[ -z "$TARGET" ]]; then
-    hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
-    exit 0
-  fi
-  disable_shader "$TARGET"
-  ;;
-toggle)
-  if [[ -z "$TARGET" ]]; then
-    echo "Usage: $0 toggle <shader_name_or_path>"
-    exit 1
-  fi
-  if grep -Fqx "$TARGET" "$STATE_FILE"; then
-    disable_shader "$TARGET"
-  else
     enable_shader "$TARGET"
-  fi
-  ;;
-enabled)
-  if [ -n "$TARGET" ]; then
-    grep -Fqx "$TARGET" "$STATE_FILE"
-  else
-    [ -s "$STATE_FILE" ] && sed 's/^/  - /' "$STATE_FILE" || echo "None"
-  fi
-  ;;
-clear)
-  : >"$STATE_FILE"
-  rebuild_stack
-  ;;
-*)
-  echo "Usage: $0 {enable|disable|toggle|enabled|clear} [name_or_path]"
-  exit 1
-  ;;
+    ;;
+  disable)
+    if [[ -z "$TARGET" ]]; then
+      hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
+      exit 0
+    fi
+    disable_shader "$TARGET"
+    ;;
+  toggle)
+    if [[ -z "$TARGET" ]]; then
+      echo "Usage: $0 toggle <shader_name_or_path>"
+      exit 1
+    fi
+    if grep -Fqx "$TARGET" "$STATE_FILE"; then
+      disable_shader "$TARGET"
+    else
+      enable_shader "$TARGET"
+    fi
+    ;;
+  enabled)
+    if [ -n "$TARGET" ]; then
+      grep -Fqx "$TARGET" "$STATE_FILE"
+    else
+      [ -s "$STATE_FILE" ] && sed 's/^/  - /' "$STATE_FILE" || echo "None"
+    fi
+    ;;
+  clear)
+    : >"$STATE_FILE"
+    rebuild_stack
+    ;;
+  *)
+    echo "Usage: $0 {enable|disable|toggle|enabled|clear} [name_or_path]"
+    exit 1
+    ;;
 esac
