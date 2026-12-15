@@ -30,9 +30,12 @@ rebuild_stack() {
   fi
 
   {
+    echo "#version 300 es"
     echo "precision highp float;"
-    echo "varying vec2 v_texcoord;"
+    echo "in vec2 v_texcoord;"
     echo "uniform sampler2D tex;"
+    echo "out vec4 fragColor;"
+    echo "#define texture2D texture"
     echo "vec4 pix;" # Global pixel variable for layers to modify
 
     # 1. Define each shader as its own unique function
@@ -54,9 +57,14 @@ rebuild_stack() {
         # Rename 'void main()' to a unique function name
         # Remove global headers to avoid redefinition errors
         sed -e "s/void main()/void layer_${func_suffix}()/" \
-          -e '/precision/d' -e '/varying/d' -e '/uniform sampler2D tex/d' \
+          -e '/#version/d' -e '/precision/d' -e '/varying/d' \
+          -e '/^[[:space:]]*in vec2 v_texcoord/d' \
+          -e '/^[[:space:]]*out vec4/d' \
+          -e '/uniform sampler2D tex/d' \
           -e 's/gl_FragColor/pix/g' \
-          -e 's/texture2D(tex, v_texcoord)/pix/g' "$shader_file"
+          -e 's/\bfragColor\b/pix/g' \
+          -e 's/texture2D(tex, v_texcoord)/pix/g' \
+          -e 's/texture(tex, v_texcoord)/pix/g' "$shader_file"
         echo ""
       fi
     done <<<"$active_shaders"
@@ -80,7 +88,7 @@ rebuild_stack() {
         echo "    layer_${func_suffix}();"
       fi
     done <<<"$active_shaders"
-    echo "    gl_FragColor = pix;"
+    echo "    fragColor = pix;"
     echo "}"
   } >"$TEMP_SHADER"
 
@@ -125,50 +133,50 @@ disable_shader() {
 }
 
 case $1 in
-  enable)
-    if [[ -z "$TARGET" ]]; then
-      # Removed 'local' keyword here to fix SC2168
-      active_shaders=$(order_shaders)
-      if [ -z "$(echo "$active_shaders" | tr -d '[:space:]')" ]; then
-        hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
-      else
-        hyprctl eval "hl.config({ decoration = { screen_shader = '$TEMP_SHADER' } })"
-      fi
-      exit 0
-    fi
-    enable_shader "$TARGET"
-    ;;
-  disable)
-    if [[ -z "$TARGET" ]]; then
+enable)
+  if [[ -z "$TARGET" ]]; then
+    # Removed 'local' keyword here to fix SC2168
+    active_shaders=$(order_shaders)
+    if [ -z "$(echo "$active_shaders" | tr -d '[:space:]')" ]; then
       hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
-      exit 0
-    fi
-    disable_shader "$TARGET"
-    ;;
-  toggle)
-    if [[ -z "$TARGET" ]]; then
-      echo "Usage: $0 toggle <shader_name_or_path>"
-      exit 1
-    fi
-    if grep -Fqx "$TARGET" "$STATE_FILE"; then
-      disable_shader "$TARGET"
     else
-      enable_shader "$TARGET"
+      hyprctl eval "hl.config({ decoration = { screen_shader = '$TEMP_SHADER' } })"
     fi
-    ;;
-  enabled)
-    if [ -n "$TARGET" ]; then
-      grep -Fqx "$TARGET" "$STATE_FILE"
-    else
-      [ -s "$STATE_FILE" ] && sed 's/^/  - /' "$STATE_FILE" || echo "None"
-    fi
-    ;;
-  clear)
-    : >"$STATE_FILE"
-    rebuild_stack
-    ;;
-  *)
-    echo "Usage: $0 {enable|disable|toggle|enabled|clear} [name_or_path]"
+    exit 0
+  fi
+  enable_shader "$TARGET"
+  ;;
+disable)
+  if [[ -z "$TARGET" ]]; then
+    hyprctl eval "hl.config({ decoration = { screen_shader = '' } })"
+    exit 0
+  fi
+  disable_shader "$TARGET"
+  ;;
+toggle)
+  if [[ -z "$TARGET" ]]; then
+    echo "Usage: $0 toggle <shader_name_or_path>"
     exit 1
-    ;;
+  fi
+  if grep -Fqx "$TARGET" "$STATE_FILE"; then
+    disable_shader "$TARGET"
+  else
+    enable_shader "$TARGET"
+  fi
+  ;;
+enabled)
+  if [ -n "$TARGET" ]; then
+    grep -Fqx "$TARGET" "$STATE_FILE"
+  else
+    [ -s "$STATE_FILE" ] && sed 's/^/  - /' "$STATE_FILE" || echo "None"
+  fi
+  ;;
+clear)
+  : >"$STATE_FILE"
+  rebuild_stack
+  ;;
+*)
+  echo "Usage: $0 {enable|disable|toggle|enabled|clear} [name_or_path]"
+  exit 1
+  ;;
 esac
