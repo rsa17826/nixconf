@@ -215,7 +215,14 @@ if large_files or too_many:
     if too_many:
         print(f"  Staged file count exceeds the limit of {max_file_count}.")
 
-    answer = input("Continue with commit? [y/N] ").strip().lower()
+    try:
+        with open("/dev/tty") as tty:
+            print("Continue with commit? [y/N] ", end="", flush=True)
+            answer = tty.readline().strip().lower()
+    except OSError:
+        print("Cannot prompt without a terminal; commit cancelled.")
+        sys.exit(1)
+
     if answer not in ("y", "yes"):
         print("Commit cancelled. Staged changes were left intact.")
         sys.exit(1)
