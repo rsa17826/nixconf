@@ -1,7 +1,6 @@
 precision mediump float;
 varying vec2 v_texcoord;
 uniform sampler2D tex;
-uniform int output;
 
 // The script targets these three lines specifically:
 int MON = -1;
@@ -11,7 +10,6 @@ vec2 size = vec2(1.0, 1.0);
 vec2 dispSize = vec2(1.0, 1.0);
 
 void main() {
-  if (output == MON) {
     // Centered display rectangle with black borders
     vec2 dispStart = (vec2(1.0) - dispSize) * 0.5;
     vec2 dispEnd = dispStart + dispSize;
@@ -28,5 +26,4 @@ void main() {
       sourceCoord = clamp(sourceCoord, 0.0, 1.0);
       gl_FragColor = texture2D(tex, sourceCoord);
     }
-  }
 }
