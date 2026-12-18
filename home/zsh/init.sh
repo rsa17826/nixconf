@@ -195,3 +195,4 @@ eee() {
 
   codium "${paths[@]}"
 }
+zstyle ':completion:*:default' accept-exact-dirs true
