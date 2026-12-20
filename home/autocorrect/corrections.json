@@ -5385,5 +5385,10 @@
     "forceCaseMatch": true,
     "noEndActionRequired": true,
     "replace": "fil"
+  },
+  "mozer": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "mozzar"
   }
 }

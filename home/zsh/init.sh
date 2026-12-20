@@ -182,17 +182,17 @@ e() {
     paths+=("$(parsepath "$arg")")
   done
 
-  void-editor "${paths[@]}"
-}
-
-eee() {
-  local -a paths
-  local arg
-
-  for arg in "$@"; do
-    paths+=("$(parsepath "$arg")")
-  done
-
   codium "${paths[@]}"
 }
+
+# eee() {
+#   local -a paths
+#   local arg
+
+#   for arg in "$@"; do
+#     paths+=("$(parsepath "$arg")")
+#   done
+
+#   codium "${paths[@]}"
+# }
 zstyle ':completion:*:default' accept-exact-dirs true
