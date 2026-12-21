@@ -14,9 +14,8 @@ m.bind("#+f", hl.dsp.window.move({ workspace = 4 }))
 -- m.bind("#+q", hl.dsp.window.move({ workspace = 5 }))
 -- m.bind("#+w", hl.dsp.window.move({ workspace = 6 }))
 m.bind("#+e", hl.dsp.window.move({ workspace = 7 }))
--- ─── Scroll through workspaces with mouse wheel ────────────────────────────
-m.bind("#mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-m.bind("#mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+-- m.bind("#mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+-- m.bind("#mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 m.bind("#+z", hl.dsp.window.move({ workspace = "special:magic" }))
 
 m.bind("#Down", hl.dsp.window.move({ workspace = 8, follow = false }))
@@ -33,8 +32,8 @@ m.bind("#mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- ─── Scrolling layout focus ────────────────────────────────────────────────
 m.bind("#q", hl.dsp.layout("focus l"))
 m.bind("#w", hl.dsp.layout("focus r"))
-m.bind("#Tab", hl.dsp.layout("focus l"))
-m.bind("#+Tab", hl.dsp.layout("focus r"))
+-- m.bind("#Tab", hl.dsp.layout("focus r"))
+-- m.bind("#+Tab", hl.dsp.layout("focus l"))
 
 -- -- ─── Focus sub-workspace in current group ────────────────────────────────────
 -- m.bind("#a", sw.focus(1))

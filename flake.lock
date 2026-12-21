@@ -44,11 +44,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795879503,
-        "narHash": "sha256-5QmgT3uNsGFlem1RnNNo7QZ/T3h/2FBcZGl4TDjXsWc=",
+        "lastModified": 1797859485,
+        "narHash": "sha256-WK5wJ72UY3bBIyz6x1B7SooGq6y+UhHqam7D93WWbgE=",
         "owner": "rsa17826",
         "repo": "ap-slot-tracker",
-        "rev": "7ee05e116e672c764af50f68e0b7b4b731a90264",
+        "rev": "4cc894f32465d2cefd0e115d49b0ed310ad314a0",
         "type": "github"
       },
       "original": {
