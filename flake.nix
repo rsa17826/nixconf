@@ -237,6 +237,14 @@
         };
       };
     };
+    bt-send = {
+      url = "github:rsa17826/bt-send";
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
     wayland-keepass-autotype = {
       url = "github:rsa17826/wayland-keepass-autotype";
       inputs = {

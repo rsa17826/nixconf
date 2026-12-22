@@ -597,5 +597,8 @@ $1
 @flags ig
 @replace https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst
 @endregex
+@regex (?<!\w)::nixpkgs(?!\w)
+@replace https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst
+@endregex
 
 

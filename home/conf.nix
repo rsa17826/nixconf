@@ -332,6 +332,9 @@ in
       enable32Bit = true;
       enable = true;
     };
+    bluetooth = {
+      enable = true;
+    };
     nvidia-container-toolkit = {
       enable = true;
     };
