@@ -122,6 +122,7 @@ in
           (pkgFromInp "shell-lsp" "default")
           (pkgFromInp "void-editor" "default")
           (pkgFromInp "bt-send" "default")
+          (pkgFromInp "adb-auto-connect" "default")
           # (pkgs.callPackage ./freenet-core/freenet-core.nix { })
           # (pkgFromInp "file-sorter" "default")
           browserSelectorPkg

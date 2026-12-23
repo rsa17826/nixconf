@@ -175,6 +175,26 @@
         "type": "github"
       }
     },
+    "bt-send": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798037696,
+        "narHash": "sha256-f1LVdeoLJqUvsTn+e22ooiCItvnNavoal6vVyTchZJs=",
+        "owner": "rsa17826",
+        "repo": "bt-send",
+        "rev": "9fa3a2ec62c519923de74a6bee10aab4db3584e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rsa17826",
+        "repo": "bt-send",
+        "type": "github"
+      }
+    },
     "copyparty": {
       "inputs": {
         "flake-utils": [
@@ -1366,6 +1386,7 @@
         "auto-screenshotter": "auto-screenshotter",
         "autocorrect": "autocorrect",
         "browser-selector": "browser-selector",
+        "bt-send": "bt-send",
         "copyparty": "copyparty",
         "dlman": "dlman",
         "ext-4-to-2-formatter": "ext-4-to-2-formatter",
@@ -1526,11 +1547,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797468462,
-        "narHash": "sha256-jG02sGwezi6rTQP3d8Cv/nyvTcNSJu+cG5jqTiG9yRE=",
+        "lastModified": 1797985357,
+        "narHash": "sha256-76DIhClx3orSFsm4c8Nis4YnDeHWNrf7wgvkEt5uEAY=",
         "owner": "rsa17826",
         "repo": "void-editor",
-        "rev": "afb21460b90c4ceeac1f4596299954bb4e80a566",
+        "rev": "e3d00dde7add5f0cea05c5421bd86c1804cb3e94",
         "type": "github"
       },
       "original": {

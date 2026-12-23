@@ -80,6 +80,11 @@ let
       public = true;
     }
     {
+      name = "adbpair";
+      port = 43543;
+      public = true;
+    }
+    {
       name = "secret";
       httpsPort = 1111;
       httpPort = 1564;

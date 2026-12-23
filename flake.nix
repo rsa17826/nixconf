@@ -245,6 +245,14 @@
         };
       };
     };
+    adb-auto-connect = {
+      url = "github:rsa17826/adb-auto-connect";
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
     wayland-keepass-autotype = {
       url = "github:rsa17826/wayland-keepass-autotype";
       inputs = {
