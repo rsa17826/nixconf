@@ -36,6 +36,7 @@ let
     zip = "7zz a -mx9";
     fast-zip = "7zz a";
     qs-reload = "fuser -k 8765/tcp; pkill -9 quicksh; qs -d -p ~/nixconf/quickshell/bar/";
+    bt-reload = "bluetoothctl power off ; bluetoothctl power on ; bluetoothctl show";
     # "(/|(../){0-6}..(/|))" = "cd \1";
     #
     # "/" = "cd /";

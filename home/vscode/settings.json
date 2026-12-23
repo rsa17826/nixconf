@@ -168,6 +168,7 @@
   },
   "[json]": {
     "editor.suggest.insertMode": "insert",
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint",
   },
   "[jsonc]": {
     "editor.suggest.insertMode": "insert",
