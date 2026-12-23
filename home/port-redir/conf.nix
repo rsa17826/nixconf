@@ -80,7 +80,7 @@ let
       public = true;
     }
     {
-      name = "adbpair";
+      name = "adb-autoconnect";
       port = 43543;
       public = true;
     }

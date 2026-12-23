@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "adb-auto-connect": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798038238,
+        "narHash": "sha256-xNKipMYTyY355ydweAlt1ksZllkItB4NtbSVnz8Gm3M=",
+        "owner": "rsa17826",
+        "repo": "adb-auto-connect",
+        "rev": "c1d835aa714bf0e736268389c01859f3827f928f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rsa17826",
+        "repo": "adb-auto-connect",
+        "type": "github"
+      }
+    },
     "alwaysFocusedInputBox": {
       "inputs": {
         "flake-utils": [
@@ -1379,6 +1399,7 @@
     },
     "root": {
       "inputs": {
+        "adb-auto-connect": "adb-auto-connect",
         "alwaysFocusedInputBox": "alwaysFocusedInputBox",
         "ans-vis-vscode-extension": "ans-vis-vscode-extension",
         "ap-slot-tracker": "ap-slot-tracker",
