@@ -152,7 +152,7 @@ function precmd() {
 }
 
 # Auto-start termbar when in an interactive terminal that isn't already inside it
-if [[ -n "$PS1" ]] && tty | grep -qv tty; then
+if [[ -n "$PS1" && -z "$ISTERM" ]] && tty | grep -qv tty; then
   if [[ "$(ps -o comm= -p $PPID 2>/dev/null)" != "termbar" ]]; then
     exec termbar
   fi
