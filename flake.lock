@@ -1548,11 +1548,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1782911478,
-        "narHash": "sha256-O7fWB+mGkP75TJ7sv8RIg7sME9grfq66uLVg6OgAbZg=",
+        "lastModified": 1798229438,
+        "narHash": "sha256-h0dZKcZstH69yDBP1MEvQlPXJrnRvc/GNaBbZHpeUfA=",
         "owner": "rsa17826",
         "repo": "termbar",
-        "rev": "a0b872861b062cc7f685303e25847e2263d8d512",
+        "rev": "dc87793b82e5f90c61aa24d90dfdbc0a2ea6dbb9",
         "type": "github"
       },
       "original": {
