@@ -196,3 +196,21 @@ e() {
 #   codium "${paths[@]}"
 # }
 zstyle ':completion:*:default' accept-exact-dirs true
+system_header() {
+  local dir=${(D)PWD} empty=''
+  local title="[ ${dir} ]"
+  local pad=$(((COLUMNS - ${#title}) / 2 - 3 - 2))
+  local left=$(((COLUMNS - 3) / 2))
+  local right=$((COLUMNS - 3 - left))
+  local locLeftPadding=3
+  local largeDashLen=4
+
+  print -nP -- "%F{#d9faff}${(l:largeDashLen::━:)empty}%F{#1f6f91}${(l:locLeftPadding::─:)empty}"
+  print -nr -- $'\e[1;38;2;230;252;255m'"${title}"$'\e[0m'
+  print -P "%F{#1f6f91}${(l:left-4-locLeftPadding-${#title}::─:)empty}%F{#d9faff}◀◆▶%F{#1f6f91}${(l:right-4::─:)empty}%F{#d9faff}${(l:largeDashLen::━:)empty}%f"
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd system_header
+
+PROMPT=''
