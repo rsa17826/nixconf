@@ -209,6 +209,9 @@ in
   services = {
     nginx = {
       enable = true;
+      appendConfig = ''
+        worker_rlimit_nofile 2048;
+      '';
       clientMaxBodySize = "128m";
       eventsConfig = ''
         worker_connections 1024;
@@ -232,12 +235,8 @@ in
                     proxy_set_header X-Forwarded-Host $http_host;
                     proxy_set_header X-Forwarded-Proto $scheme;
 
+                    # add_header below is inherited by this if block, so only return here
                     if ($request_method = 'OPTIONS') {
-                      add_header 'Access-Control-Allow-Origin' '*';
-                      add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, OPTIONS';
-                      add_header 'Access-Control-Allow-Headers' 'Content-Type';
-                      add_header 'Content-Length' 0;
-                      add_header 'Content-Type' 'text/plain charset=UTF-8';
                       return 204;
                     }
 
@@ -317,7 +316,8 @@ in
                 "/" = {
                   return = "200 '${localIndexHtml}'";
                   extraConfig = ''
-                    add_header Content-Type text/html;
+                    types {}
+                    default_type text/html;
                   '';
                 };
               };
@@ -340,7 +340,8 @@ in
                 "/" = {
                   return = "200 '${publicIndexHtml}'";
                   extraConfig = ''
-                    add_header Content-Type text/html;
+                    types {}
+                    default_type text/html;
                   '';
                 };
               };
