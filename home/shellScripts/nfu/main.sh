@@ -12,13 +12,21 @@ fi
 if [ $# -gt 0 ]; then
   nix flake update --option access-tokens "github.com=$(gh auth token)" "$@"
 else
-  nix flake metadata --json | jq -r --rawfile excluded ./flake.lock.lock '
+  if test -f ./flake.lock.lock; then
+    nix flake metadata --json | jq -r --rawfile excluded ./flake.lock.lock '
   ($excluded | split("\n") | map(select(length > 0))) as $list
   | .locks as $lock
   | $lock.nodes.root.inputs | keys[]
   | select(. as $k | $list | index($k) | not)
   | select(($lock.nodes[.] | .locked.owner) != "rsa17826")
 ' | xargs -d '\n' nix flake update --option access-tokens "github.com=$(gh auth token)"
+  else
+    nix flake metadata --json | jq -r '
+  .locks as $lock
+  | $lock.nodes.root.inputs | keys[]
+  | select(($lock.nodes[.] | .locked.owner) != "rsa17826")
+' | xargs -d '\n' nix flake update --option access-tokens "github.com=$(gh auth token)"
+  fi
 fi
 
 # 3. Take a snapshot after the update

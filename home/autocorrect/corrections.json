@@ -5360,6 +5360,7 @@
   "decoratino": "decoration",
   "iwndow": "window",
   "christams": "christmas",
+  "maual": "manual",
   "ti to": "it to",
   "seldf": "self",
   "selfd": "self",
@@ -5391,5 +5392,45 @@
     "forceCaseMatch": true,
     "noEndActionRequired": true,
     "replace": "mozzar"
+  },
+  "fa;se": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "false"
+  },
+  "go rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "go run"
+  },
+  "nix rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "nix run"
+  },
+  "npm rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "npm run"
+  },
+  "npx rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "npx run"
+  },
+  "cargo rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "cargo run"
+  },
+  "bun rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "bun run"
+  },
+  "vite rin": {
+    "forceCaseMatch": true,
+    "noEndActionRequired": true,
+    "replace": "vite run"
   }
 }
