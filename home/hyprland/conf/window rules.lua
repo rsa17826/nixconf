@@ -33,6 +33,15 @@ hl.window_rule({
 	pin = true,
 })
 hl.window_rule({
+	match = { class = "^Kurocat$", title = "Gamepad Connected · Choose Button Layout" },
+	opacity = "0 override",
+})
+hl.on("window.open", function(w)
+	if w.class == "Kurocat" and w.title == "Gamepad Connected · Choose Button Layout" then
+		hl.dispatch(hl.dsp.window.close())
+	end
+end)
+hl.window_rule({
 	match = { class = "ILSp", title = "" },
 	float = true,
 	dim_around = false,
@@ -396,5 +405,5 @@ hl.window_rule({
 		title = "^Inventory Selector$",
 	},
 	no_blur = true,
-    workspace="3 silent",
+	workspace = "3 silent",
 })
