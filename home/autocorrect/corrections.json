@@ -5432,5 +5432,6 @@
     "forceCaseMatch": true,
     "noEndActionRequired": true,
     "replace": "vite run"
-  }
+  },
+  "falied":"failed"
 }

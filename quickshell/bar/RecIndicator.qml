@@ -35,7 +35,7 @@ Item {
     border.color: root.warn ? "#e8b93d" : (root.paused ? "#3a6280" : "#2f8fd0")
     border.width: 1
     color: root.warn ? "#2e2508" : (root.paused ? "#0a1626" : "#0c2340")
-    radius: 0
+    radius: 2
 
     Text {
       id: label

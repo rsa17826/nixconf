@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
+import "owoify.js" as Owo
 
 import Quickshell.Services.Mpris
 
@@ -38,6 +39,7 @@ Scope {
         property real time: 0
 
         anchors.fill: parent
+
         // layer.enabled: true
 
         layer.effect: ShaderEffect {
@@ -181,7 +183,6 @@ Scope {
                 position: 1
               }
             }
-
             NumberAnimation on p {
               duration: 6000
               from: 0
@@ -251,6 +252,51 @@ Scope {
             horizontalCenter: parent.right
             verticalCenter: parent.verticalCenter
           }
+          Item {
+            id: updateFailure
+
+            property var updateFailure: false
+
+            implicitHeight: updateFailure.updateFailure ? Math.max(12, label.implicitHeight) : 0
+            implicitWidth: updateFailure.updateFailure ? label.implicitWidth + 16 : 0
+            visible: updateFailure.updateFailure
+
+            Rectangle {
+              anchors.fill: parent
+              border.color: console.log(updateFailure.updateFailure) || updateFailure.updateFailure ? "#e8b93d" : "#2f8fd0"
+              border.width: 1
+              color: updateFailure.updateFailure ? "#2e2508" : "#0c2340"
+              radius: 2
+
+              Text {
+                id: label
+
+                anchors.centerIn: parent
+                color: updateFailure.updateFailure ? "#ffcf4d" : "#d9f7ff"
+                font.pixelSize: 11
+                text: Owo.owo("[!] " + "update failed")
+              }
+            }
+            Process {
+              command: ["bash", "-c", `
+                test -f ~/nixconf/updateFailure.log
+                echo $?
+              `]
+
+              stdout: StdioCollector {
+                onStreamFinished: {
+                  updateFailure.updateFailure = text.trim().startsWith('0')
+                }
+              }
+
+              Component.onCompleted: running = true
+            }
+            anchors {
+              right: flashbackIndicator.left
+              rightMargin: Math.max(0, Math.min(isNaN(flashbackIndicator.rightMargin) ? 0 : flashbackIndicator.rightMargin, 12))
+              verticalCenter: parent.verticalCenter
+            }
+          }
           RecIndicator {
             id: flashbackIndicator
 
@@ -260,7 +306,7 @@ Scope {
 
             anchors {
               right: streamIndicator.left
-              rightMargin: 12
+              rightMargin: Math.max(0, Math.min(isNaN(streamIndicator.rightMargin) ? 0 : streamIndicator.rightMargin, 12))
               verticalCenter: parent.verticalCenter
             }
           }
@@ -273,7 +319,7 @@ Scope {
 
             anchors {
               right: recIndicator.left
-              rightMargin: 12
+              rightMargin: Math.max(0, Math.min(isNaN(recIndicator.rightMargin) ? 0 : recIndicator.rightMargin, 12))
               verticalCenter: parent.verticalCenter
             }
           }
@@ -286,7 +332,7 @@ Scope {
 
             anchors {
               right: trayWidget.left
-              rightMargin: 12
+              rightMargin: Math.max(0, Math.min(isNaN(trayWidget.rightMargin) ? 0 : trayWidget.rightMargin, 12))
               verticalCenter: parent.verticalCenter
             }
           }
