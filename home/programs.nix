@@ -156,7 +156,7 @@ in
           wl-mirror
           clang-tools
           delve
-          iosevka
+          # iosevka
           go
           blender
           archipelago
