@@ -28,6 +28,11 @@ hl.window_rule({
 	suppress_event = "fullscreen maximize",
 })
 hl.window_rule({
+	match = { class = "^Kurocat$" },
+	float = true,
+	pin = true,
+})
+hl.window_rule({
 	match = { class = "ILSp", title = "" },
 	float = true,
 	dim_around = false,
