@@ -31,14 +31,19 @@ hl.window_rule({
 	match = { class = "^Kurocat$" },
 	float = true,
 	pin = true,
+	no_focus = true,
 })
 hl.window_rule({
 	match = { class = "^Kurocat$", title = "Gamepad Connected · Choose Button Layout" },
 	opacity = "0 override",
+	float = true,
+	pin = true,
+	stay_focused = true,
+	no_focus = false,
 })
 hl.on("window.open", function(w)
 	if w.class == "Kurocat" and w.title == "Gamepad Connected · Choose Button Layout" then
-		hl.dispatch(hl.dsp.window.close())
+		hl.dispatch(hl.dsp.window.close(w))
 	end
 end)
 hl.window_rule({
