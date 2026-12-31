@@ -12,6 +12,9 @@
 -- 	match = { class = ".*" },
 -- 	suppress_event = "maximize",
 -- })
+-- hl.window_rule({
+-- 	render_unfocused=true,
+-- })
 hl.window_rule({
 	match = { class = "3d-move-test" },
 	float = true,
