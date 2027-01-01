@@ -15,14 +15,6 @@
     flake-utils = {
       url = "github:numtide/flake-utils";
     };
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium/next?dir=packages/nix";
-      # inputs = {
-      #   nixpkgs = {
-      #     follows = "nixpkgs";
-      #   };
-      # };
-    };
     helium-flake = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs = {

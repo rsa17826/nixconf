@@ -368,7 +368,7 @@ in
     };
     steam = {
       enable = true;
-      package = pkgs.millennium-steam;
+      package = pkgs.steamWithMillennium;
     };
     appimage = {
       enable = true;
