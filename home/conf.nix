@@ -260,6 +260,7 @@ in
           "steam"
           "steam-original"
           "steam-unwrapped"
+          "steam-with-millennium"
         ];
     };
   };
