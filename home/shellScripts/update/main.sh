@@ -275,5 +275,6 @@ if [[ $err == 1 ]]; then
   pkill -9 quicksh
   qs -d -p ~/nixconf/quickshell/bar/
 fi
+pkill -USR2 -x hyprlock
 popd >/dev/null || exit 1
 exit "$err"
