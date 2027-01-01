@@ -21,6 +21,8 @@ if test -f "$HOME/nixconf/updateFailure.log"; then
   pkill -9 quicksh
   qs -d -p ~/nixconf/quickshell/bar/
 fi
+: >/tmp/updateIsInPorgress
+trap 'rm -f /tmp/updateIsInPorgress' EXIT
 STATE_FILE="$HOME/.local/share/nix-update-target"
 DEFAULT_TARGET="nyx"
 
