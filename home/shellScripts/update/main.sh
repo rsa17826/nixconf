@@ -15,8 +15,12 @@ else
   fi
 fi
 
-lastUpdateFailed=$(test -f "$HOME/nixconf/updateFailure.log")
-
+if test -f "$HOME/nixconf/updateFailure.log"; then
+  rm "$HOME/nixconf/updateFailure.log"
+  fuser -k 8765/tcp
+  pkill -9 quicksh
+  qs -d -p ~/nixconf/quickshell/bar/
+fi
 STATE_FILE="$HOME/.local/share/nix-update-target"
 DEFAULT_TARGET="nyx"
 
@@ -266,7 +270,7 @@ if [[ $err == 0 ]]; then
   rm -f "$HOME/nixconf/updateFailure.log"
 fi
 echo -n '' >"$HOME/nixconf/label.nix"
-if [[ $err != "$lastUpdateFailed" ]]; then
+if [[ $err == 1 ]]; then
   fuser -k 8765/tcp
   pkill -9 quicksh
   qs -d -p ~/nixconf/quickshell/bar/
