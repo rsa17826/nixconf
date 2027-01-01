@@ -212,7 +212,7 @@ in
           '')
           jpexs # ffdec
           python314Packages.ruff
-          deluged
+          # deluged
           calibre
           gh
           portablemc
